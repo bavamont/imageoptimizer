@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Optimizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+</head>
+<body>
+    <div class="custom-title-bar">
+        <div class="title-bar-content">
+            <div class="app-icon">
+                <img src="assets/icon.svg" alt="Image Optimizer" class="app-logo">
+            </div>
+            <div class="app-title" data-i18n="app.title">Image Optimizer</div>
+        </div>
+        <div class="window-controls">
+            <button class="window-control minimize-btn" id="minimize-btn">
+                <i class="fas fa-window-minimize"></i>
+            </button>
+            <button class="window-control maximize-btn" id="maximize-btn">
+                <i class="fas fa-window-maximize"></i>
+            </button>
+            <button class="window-control close-btn" id="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container">
+        <header class="app-header" id="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><img src="assets/logo.svg" alt="Image Optimizer" class="header-logo"> <span data-i18n="app.title">Image Optimizer</span></h1>
+                    <p data-i18n="app.subtitle">Batch image processing and optimization</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-sm btn-outline" id="check-updates-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        <span data-i18n="updater.check_updates">Check for Updates</span>
+                    </button>
+                    <select id="language-selector" class="language-selector">
+                        <option value="en">English</option>
+                        <option value="de">Deutsch</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <nav class="sidebar" id="sidebar">
+                <div class="sidebar-content">
+                    <div class="nav-section">
+                        <div class="nav-item active" data-tab="optimizer">
+                            <i class="fas fa-image"></i>
+                            <span data-i18n="nav.optimizer">Image Optimizer</span>
+                            <div class="nav-tooltip" data-i18n="nav.optimizer.tooltip">Batch process and optimize images</div>
+                        </div>
+                        <div class="nav-item" data-tab="combiner">
+                            <i class="fas fa-layer-group"></i>
+                            <span data-i18n="nav.combiner">Image Combiner</span>
+                            <div class="nav-tooltip" data-i18n="nav.combiner.tooltip">Combine multiple images into one</div>
+                        </div>
+                        <div class="nav-item" data-tab="help">
+                            <i class="fas fa-question-circle"></i>
+                            <span data-i18n="nav.help">Help</span>
+                            <div class="nav-tooltip" data-i18n="nav.help.tooltip">Usage guide and documentation</div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="content-area">
+                <div class="tab-content active" id="start-tab">
+                    <div class="start-page">
+                        <div class="animated-bg">
+                            <div class="bg-gradient"></div>
+                            <div class="bg-pattern"></div>
+                        </div>
+                        
+                        <div class="start-header">
+                            <h1 class="start-title">
+                                <span class="title-word" data-i18n="start.title.image">Image</span>
+                                <span class="title-word accent" data-i18n="start.title.tools">Tools</span>
+                            </h1>
+                        </div>
+                        
+                        <div class="start-options">
+                            <div class="start-option" data-action="optimizer">
+                                <div class="option-glow"></div>
+                                <div class="option-content">
+                                    <div class="option-icon">
+                                        <i class="fas fa-magic"></i>
+                                    </div>
+                                    <h2 data-i18n="start.optimize.title">Optimize</h2>
+                                    <p data-i18n="start.optimize.description">Batch process, resize, convert formats, and enhance your images</p>
+                                </div>
+                            </div>
+                            
+                            <div class="start-option" data-action="combiner">
+                                <div class="option-glow"></div>
+                                <div class="option-content">
+                                    <div class="option-icon">
+                                        <i class="fas fa-th"></i>
+                                    </div>
+                                    <h2 data-i18n="start.combine.title">Combine</h2>
+                                    <p data-i18n="start.combine.description">Merge multiple images or PDFs into stunning collages</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="optimizer-tab">
+                    <div class="page-header">
+                        <h2><i class="fas fa-stream"></i> <span data-i18n="optimizer.title">Image Optimizer</span></h2>
+                        <p data-i18n="optimizer.subtitle">Create a processing chain by dragging steps, then add your images</p>
+                    </div>
+
+                    <div class="chain-container">
+                        <div class="step-palette">
+                            <h3><i class="fas fa-toolbox"></i> <span data-i18n="optimizer.processing_steps">Processing Steps</span></h3>
+                            <div class="palette-grid">
+                                <div class="step-template" data-step="resize" draggable="true">
+                                    <i class="fas fa-expand-arrows-alt"></i>
+                                    <span data-i18n="steps.resize">Resize</span>
+                                </div>
+                                <div class="step-template" data-step="quality" draggable="true">
+                                    <i class="fas fa-compress"></i>
+                                    <span data-i18n="steps.quality">Quality</span>
+                                </div>
+                                <div class="step-template" data-step="format" draggable="true">
+                                    <i class="fas fa-file-export"></i>
+                                    <span data-i18n="steps.format">Format</span>
+                                </div>
+                                <div class="step-template" data-step="filters" draggable="true">
+                                    <i class="fas fa-magic"></i>
+                                    <span data-i18n="steps.filters">Filters</span>
+                                </div>
+                                <div class="step-template" data-step="watermark" draggable="true">
+                                    <i class="fas fa-stamp"></i>
+                                    <span data-i18n="steps.watermark">Watermark</span>
+                                </div>
+                                <div class="step-template" data-step="brightness" draggable="true">
+                                    <i class="fas fa-sun"></i>
+                                    <span data-i18n="steps.brightness">Brightness</span>
+                                </div>
+                                <div class="step-template" data-step="contrast" draggable="true">
+                                    <i class="fas fa-adjust"></i>
+                                    <span data-i18n="steps.contrast">Contrast</span>
+                                </div>
+                                <div class="step-template" data-step="saturation" draggable="true">
+                                    <i class="fas fa-palette"></i>
+                                    <span data-i18n="steps.saturation">Saturation</span>
+                                </div>
+                                <div class="step-template" data-step="ai-upscale" draggable="true">
+                                    <i class="fas fa-robot"></i>
+                                    <span data-i18n="steps.ai_upscale">AI Upscale</span>
+                                </div>
+                                <div class="step-template" data-step="crop" draggable="true">
+                                    <i class="fas fa-crop-alt"></i>
+                                    <span data-i18n="steps.crop">Crop</span>
+                                </div>
+                                <div class="step-template" data-step="rotate" draggable="true">
+                                    <i class="fas fa-undo"></i>
+                                    <span data-i18n="steps.rotate">Rotate/Flip</span>
+                                </div>
+                                <div class="step-template" data-step="rename" draggable="true">
+                                    <i class="fas fa-font"></i>
+                                    <span data-i18n="steps.rename">Rename</span>
+                                </div>
+                                <div class="step-template" data-step="exif" draggable="true">
+                                    <i class="fas fa-tags"></i>
+                                    <span data-i18n="steps.exif">EXIF</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="processing-chain">
+                            <div class="chain-header">
+                                <h3><i class="fas fa-stream"></i> <span data-i18n="optimizer.processing_chain">Processing Chain</span></h3>
+                                <div class="chain-controls">
+                                    <button class="btn btn-outline" id="clear-chain">
+                                        <i class="fas fa-trash"></i> <span data-i18n="optimizer.clear_chain">Clear Chain</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="chain-flow" id="chain-flow">
+                                <div class="chain-image-dropzone" id="chain-image-dropzone">
+                                    <div class="dropzone-content">
+                                        <i class="fas fa-cloud-upload-alt dropzone-icon"></i>
+                                        <h3 data-i18n="optimizer.drop_images">Drop your images and folders here</h3>
+                                        <p data-i18n="optimizer.or_browse">or click to browse files and folders</p>
+                                        <div class="supported-formats">
+                                            <span data-i18n="optimizer.supports">Supports:</span> JPG, PNG, WEBP, TIFF, GIF, AVIF, SVG
+                                        </div>
+                                    </div>
+                                    <input type="file" id="file-input-files" multiple accept="image/*" style="display: none;">
+                                    
+                                    <div class="input-stats" id="input-stats" style="display: none;">
+                                        <span class="stat-item">
+                                            <span class="stat-label" data-i18n="optimizer.files">Files:</span>
+                                            <span class="stat-value" id="file-count">0</span>
+                                        </span>
+                                        <span class="stat-item">
+                                            <span class="stat-label" data-i18n="optimizer.total_size">Total Size:</span>
+                                            <span class="stat-value" id="total-size">0 MB</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="chain-start">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span data-i18n="optimizer.input_images">Processing Steps</span>
+                                </div>
+                                
+                                <div class="drop-zone" id="chain-drop-zone">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span data-i18n="optimizer.drag_steps">Drag processing steps here</span>
+                                </div>
+
+                                <div class="chain-end">
+                                    <i class="fas fa-download"></i>
+                                    <span data-i18n="optimizer.output_images">Output Images</span>
+                                </div>
+                            </div>
+
+                            <div class="file-list-container" id="file-list-container" style="display: none;">
+                                <div class="file-list-header">
+                                    <h4><i class="fas fa-list"></i> <span data-i18n="optimizer.selected_files">Selected Files</span></h4>
+                                    <button class="btn btn-sm btn-outline" id="clear-files">
+                                        <i class="fas fa-trash"></i> <span data-i18n="optimizer.clear_all">Clear All</span>
+                                    </button>
+                                </div>
+                                <div class="file-list" id="file-list"></div>
+                            </div>
+
+                            <div class="process-section" id="process-section" style="display: none;">
+                                <button class="btn btn-primary btn-large" id="process-chain">
+                                    <i class="fas fa-play"></i> <span data-i18n="optimizer.process_images">Process Images</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" id="output-settings-card" style="display: none;">
+                    </div>
+
+                    <div class="card output-folder-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-folder-open"></i> <span data-i18n="settings.output_folder">Output Folder</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <p data-i18n="settings.output_folder_subtitle">Choose where processed images will be saved</p>
+
+                                <div class="output-options">
+                                    <label class="radio-label">
+                                        <input type="radio" name="output-mode" value="source" id="output-mode-source" checked>
+                                        <span class="radio-custom"></span>
+                                        <span data-i18n="settings.use_source_folder">Use source folder</span>
+                                    </label>
+
+                                    <label class="radio-label">
+                                        <input type="radio" name="output-mode" value="custom" id="output-mode-custom">
+                                        <span class="radio-custom"></span>
+                                        <span data-i18n="settings.use_custom_folder">Use custom folder</span>
+                                    </label>
+                                </div>
+
+                                <div class="output-folder-selection" id="output-folder-selection" style="display: none;">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-folder"></i> <span data-i18n="optimizer.select_output">Select Output Folder</span></label>
+                                        <div class="file-input-container">
+                                            <input type="text" id="output-folder-input" readonly data-i18n-placeholder="optimizer.select_output">
+                                            <button class="btn btn-outline" id="browse-output-folder">
+                                                <i class="fas fa-folder-open"></i> <span data-i18n="optimizer.browse_output">Browse</span>
+                                            </button>
+                                        </div>
+                                        <div class="recent-folders" id="recent-folders" style="display: none;">
+                                            <label><i class="fas fa-history"></i> <span data-i18n="optimizer.recent_folders">Recent Folders</span></label>
+                                            <select id="recent-folders-select" class="recent-folders-select">
+                                                <option value="" data-i18n="optimizer.select_recent">Select a recent folder...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="subfolder-options">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="create-subfolder">
+                                        <span class="checkbox-custom"></span>
+                                        <span data-i18n="settings.create_subfolder">Create subfolder in output directory</span>
+                                    </label>
+
+                                    <div class="form-group" id="subfolder-name-group" style="display: none;">
+                                        <label for="subfolder-name">
+                                            <i class="fas fa-folder-plus"></i> <span data-i18n="settings.subfolder_name">Subfolder Name</span>
+                                        </label>
+                                        <input type="text" id="subfolder-name" value="optimized" data-i18n-placeholder="common.default">
+                                    </div>
+                                </div>
+
+                                <div class="output-folder-display">
+                                    <span class="folder-label" data-i18n="optimizer.output">Output:</span>
+                                    <span class="folder-path" id="output-folder-path" data-i18n="optimizer.same_as_source">Same as source</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                    <div class="card" id="processing-progress" style="display: none;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cogs"></i> <span data-i18n="optimizer.processing_images">Processing Images</span></h3>
+                            <div class="progress-stats">
+                                <span id="progress-text" data-i18n="optimizer.processing_status">Processing...</span>
+                                <span id="progress-percentage">0%</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-fill"></div>
+                                </div>
+                            </div>
+                            <div class="processing-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label" data-i18n="optimizer.current">Current:</span>
+                                    <span class="stat-value" id="current-file">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label" data-i18n="optimizer.processed">Processed:</span>
+                                    <span class="stat-value" id="processed-count">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label" data-i18n="optimizer.remaining">Remaining:</span>
+                                    <span class="stat-value" id="remaining-count">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label" data-i18n="optimizer.errors">Errors:</span>
+                                    <span class="stat-value" id="error-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card" id="processing-results" style="display: none;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-check-circle"></i> <span data-i18n="optimizer.processing_complete">Processing Complete</span></h3>
+                            <div class="results-actions">
+                                <button class="btn btn-sm btn-outline" id="open-output-folder">
+                                    <i class="fas fa-folder-open"></i> <span data-i18n="optimizer.open_output">Open Output Folder</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="results-summary" id="results-summary"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="combiner-tab">
+                    <div class="page-header">
+                        <h2><i class="fas fa-layer-group"></i> <span data-i18n="combiner.title">Image Combiner</span></h2>
+                        <p data-i18n="combiner.subtitle">Combine multiple images or PDF pages into a single image</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-upload"></i> <span data-i18n="combiner.file_input">Images & PDFs</span></h3>
+                            <div class="file-stats">
+                                <span class="stat-item">
+                                    <span class="stat-label" data-i18n="optimizer.files">Files:</span>
+                                    <span class="stat-value" id="combiner-file-count">0</span>
+                                </span>
+                                <span class="stat-item">
+                                    <span class="stat-label" data-i18n="optimizer.total_size">Total Size:</span>
+                                    <span class="stat-value" id="combiner-total-size">0 MB</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="dropzone" id="combiner-dropzone">
+                                <div class="dropzone-content">
+                                    <i class="fas fa-layer-group dropzone-icon"></i>
+                                    <h3 data-i18n="combiner.drop_files">Drop images or PDF files here</h3>
+                                    <p data-i18n="combiner.or_browse">or click to browse files</p>
+                                    <div class="supported-formats">
+                                        <span data-i18n="combiner.supports">Supports images and PDF files</span>
+                                    </div>
+                                </div>
+                                <input type="file" id="combiner-file-input" multiple accept="image/*,.pdf">
+                            </div>
+
+                            <div class="file-list-container" id="combiner-file-list-container" style="display: none;">
+                                <div class="file-list-header">
+                                    <h4><i class="fas fa-list"></i> <span data-i18n="optimizer.selected_files">Selected Files</span></h4>
+                                    <button class="btn btn-sm btn-outline" id="combiner-clear-files">
+                                        <i class="fas fa-trash"></i> <span data-i18n="optimizer.clear_all">Clear All</span>
+                                    </button>
+                                </div>
+                                <div class="file-list" id="combiner-file-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sliders-h"></i> <span data-i18n="combiner.output_settings">Output Settings</span></h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-settings-grid">
+                                <div class="settings-group">
+                                    <h4><i class="fas fa-arrows-alt"></i> <span data-i18n="combiner.alignment">Alignment</span></h4>
+
+                                    <div class="form-group">
+                                        <label class="radio-label">
+                                            <input type="radio" name="combiner-alignment" value="vertical" id="combiner-vertical" checked>
+                                            <span class="radio-custom"></span>
+                                            <span data-i18n="combiner.vertical">Vertical (stack images)</span>
+                                        </label>
+
+                                        <label class="radio-label">
+                                            <input type="radio" name="combiner-alignment" value="horizontal" id="combiner-horizontal">
+                                            <span class="radio-custom"></span>
+                                            <span data-i18n="combiner.horizontal">Horizontal (side by side)</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="combiner-spacing">
+                                            <i class="fas fa-expand-arrows-alt"></i> <span data-i18n="combiner.spacing">Spacing Between Images</span>
+                                        </label>
+                                        <div class="slider-container">
+                                            <input type="range" id="combiner-spacing" min="0" max="100" value="10">
+                                            <span class="slider-value" id="combiner-spacing-value">10px</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-group">
+                                    <h4><i class="fas fa-expand"></i> <span data-i18n="combiner.max_dimensions">Maximum Output Dimensions</span></h4>
+
+                                    <div class="form-group">
+                                        <label><i class="fas fa-ruler"></i> <span data-i18n="settings.dimensions">Dimensions</span></label>
+                                        <div class="dimension-inputs">
+                                            <div class="dimension-input">
+                                                <label for="combiner-max-width" style="margin-bottom: 0.25rem;">
+                                                    <span data-i18n="combiner.max_width">Max Width</span>
+                                                </label>
+                                                <input type="number" id="combiner-max-width" value="3000" min="100">
+                                                <span>px</span>
+                                            </div>
+                                            <div class="dimension-input">
+                                                <label for="combiner-max-height" style="margin-bottom: 0.25rem;">
+                                                    <span data-i18n="combiner.max_height">Max Height</span>
+                                                </label>
+                                                <input type="number" id="combiner-max-height" value="3000" min="100">
+                                                <span>px</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="combiner-background-color">
+                                            <i class="fas fa-palette"></i> <span data-i18n="combiner.background_color">Background Color</span>
+                                        </label>
+                                        <div class="color-input-container">
+                                            <input type="color" id="combiner-background-color" value="#ffffff">
+                                            <input type="text" id="combiner-background-color-text" value="#ffffff">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-group">
+                                    <h4><i class="fas fa-file-image"></i> <span data-i18n="settings.format_quality">Format & Quality</span></h4>
+
+                                    <div class="form-group">
+                                        <label for="combiner-output-format">
+                                            <i class="fas fa-file-image"></i> <span data-i18n="settings.output_format">Output Format</span>
+                                        </label>
+                                        <select id="combiner-output-format">
+                                            <option value="jpg">JPEG (.jpg)</option>
+                                            <option value="png">PNG (.png)</option>
+                                            <option value="webp">WebP (.webp)</option>
+                                            <option value="tiff">TIFF (.tiff)</option>
+                                            <option value="avif">AVIF (.avif)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="combiner-quality">
+                                            <i class="fas fa-compress"></i> <span data-i18n="settings.quality_level">Quality Level</span>
+                                        </label>
+                                        <div class="slider-container">
+                                            <input type="range" id="combiner-quality" min="1" max="100" value="90">
+                                            <span class="slider-value" id="combiner-quality-value">90</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-folder-open"></i> <span data-i18n="settings.output_folder">Output Folder</span></h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="output-options">
+                                <label class="radio-label">
+                                    <input type="radio" name="combiner-output-mode" value="source" id="combiner-output-mode-source" checked>
+                                    <span class="radio-custom"></span>
+                                    <span data-i18n="settings.use_source_folder">Use source folder</span>
+                                </label>
+
+                                <label class="radio-label">
+                                    <input type="radio" name="combiner-output-mode" value="custom" id="combiner-output-mode-custom">
+                                    <span class="radio-custom"></span>
+                                    <span data-i18n="settings.use_custom_folder">Use custom folder</span>
+                                </label>
+                            </div>
+
+                            <div class="output-folder-selection" id="combiner-output-folder-selection" style="display: none;">
+                                <div class="form-group">
+                                    <label><i class="fas fa-folder"></i> <span data-i18n="optimizer.select_output">Select Output Folder</span></label>
+                                    <div class="file-input-container">
+                                        <input type="text" id="combiner-output-folder-input" readonly data-i18n-placeholder="optimizer.select_output">
+                                        <button class="btn btn-outline" id="combiner-browse-output-folder">
+                                            <i class="fas fa-folder-open"></i> <span data-i18n="optimizer.browse_output">Browse</span>
+                                        </button>
+                                    </div>
+                                    <div class="recent-folders" id="combiner-recent-folders" style="display: none;">
+                                        <label><i class="fas fa-history"></i> <span data-i18n="optimizer.recent_folders">Recent Folders</span></label>
+                                        <select id="combiner-recent-folders-select" class="recent-folders-select">
+                                            <option value="" data-i18n="optimizer.select_recent">Select a recent folder...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="output-folder-display">
+                                <span class="folder-label" data-i18n="optimizer.output">Output:</span>
+                                <span class="folder-path" id="combiner-output-folder-path" data-i18n="optimizer.same_as_source">Same as source</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-play"></i> <span data-i18n="combiner.combining">Combining</span></h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="processing-controls" id="combiner-processing-controls" style="display: none;">
+                                <button class="btn btn-primary btn-large" id="start-combining">
+                                    <i class="fas fa-layer-group"></i> <span data-i18n="combiner.combine_images">Combine Images</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" id="combiner-progress" style="display: none;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-layer-group"></i> <span data-i18n="combiner.combining">Combining Images</span></h3>
+                            <div class="progress-stats">
+                                <span id="combiner-progress-text" data-i18n="combiner.combining_status">Combining images...</span>
+                                <span id="combiner-progress-percentage">0%</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="combiner-progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" id="combiner-results" style="display: none;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-check-circle"></i> <span data-i18n="combiner.combine_complete">Combining Complete</span></h3>
+                            <div class="results-actions">
+                                <button class="btn btn-sm btn-outline" id="combiner-open-output-folder">
+                                    <i class="fas fa-folder-open"></i> <span data-i18n="optimizer.open_output">Open Output Folder</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="results-summary" id="combiner-results-summary"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="help-tab">
+                    <div class="page-header">
+                        <h2><i class="fas fa-question-circle"></i> <span data-i18n="help.title">Help & Documentation</span></h2>
+                        <p data-i18n="help.subtitle">Learn how to use Image Optimizer effectively</p>
+                    </div>
+
+                    <div class="help-grid">
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-rocket"></i> <span data-i18n="help.getting_started">Getting Started</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="help-steps">
+                                    <div class="help-step">
+                                        <span data-i18n="help.step1">1. Select your images by dragging and dropping into the input area or clicking to browse</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.step2">2. Build your processing chain by dragging steps from the palette to the processing chain</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.step3">3. Configure each step by clicking on it in the processing chain</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.step4">4. Choose output location: same folder as source or custom folder</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.step5">5. Click "Process Chain" to apply your workflow to all images</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.step6">6. View results and open the output folder when complete</span>
+                                    </div>
+                                </div>
+
+                                <h4 data-i18n="help.combiner_getting_started">Image Combiner Getting Started</h4>
+                                <div class="help-steps">
+                                    <div class="help-step">
+                                        <span data-i18n="help.combiner_step1">1. Add images or PDF files to the combiner</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.combiner_step2">2. Choose alignment: vertical (stack) or horizontal (side by side)</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.combiner_step3">3. Set maximum dimensions and spacing between images</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.combiner_step4">4. Configure output format and quality settings</span>
+                                    </div>
+                                    <div class="help-step">
+                                        <span data-i18n="help.combiner_step5">5. Click "Combine Images" to create your combined image</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-star"></i> <span data-i18n="help.optimizer_features">Image Optimizer Features</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="feature-list">
+                                    <div class="feature-item" data-i18n="help.feature1">Batch processing of multiple images simultaneously</div>
+                                    <div class="feature-item" data-i18n="help.feature2">Format conversion between JPEG, PNG, WebP, TIFF, and AVIF</div>
+                                    <div class="feature-item" data-i18n="help.feature3">Quality adjustment and intelligent compression</div>
+                                    <div class="feature-item" data-i18n="help.feature4">Image resizing with multiple fit modes and aspect ratio control</div>
+                                    <div class="feature-item" data-i18n="help.feature5">Watermark overlay with customizable position, opacity, and size</div>
+                                    <div class="feature-item" data-i18n="help.feature6">Batch rename with patterns, counters, and date/time stamps</div>
+                                    <div class="feature-item" data-i18n="help.feature7">Crop images with presets or custom dimensions</div>
+                                    <div class="feature-item" data-i18n="help.feature8">Rotate and flip images</div>
+                                    <div class="feature-item" data-i18n="help.feature9">Adjust brightness, contrast, and saturation</div>
+                                    <div class="feature-item" data-i18n="help.feature10">Apply blur and sharpen filters</div>
+                                    <div class="feature-item" data-i18n="help.feature11">Preserve EXIF metadata</div>
+                                    <div class="feature-item" data-i18n="help.feature12">Recent folders for quick access</div>
+                                    <div class="feature-item" data-i18n="help.feature16">AI image upscaling with Real-ESRGAN models for 2x and 4x enhancement</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-layer-group"></i> <span data-i18n="help.combiner_features">Image Combiner Features</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="feature-list">
+                                    <div class="feature-item" data-i18n="help.feature_combiner1">Combine multiple images or PDF pages into single image</div>
+                                    <div class="feature-item" data-i18n="help.feature_combiner2">Vertical or horizontal alignment options</div>
+                                    <div class="feature-item" data-i18n="help.feature_combiner3">Automatic scaling to fit maximum dimensions</div>
+                                    <div class="feature-item" data-i18n="help.feature_combiner4">Customizable spacing between images</div>
+                                    <div class="feature-item" data-i18n="help.feature_combiner5">Background color selection</div>
+                                    <div class="feature-item" data-i18n="help.feature_combiner6">PDF page extraction and conversion</div>
+                                    <div class="feature-item" data-i18n="help.feature_combiner7">Support for mixed image and PDF inputs</div>
+                                    <div class="feature-item" data-i18n="help.feature_combiner8">Output format and quality settings</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-cogs"></i> <span data-i18n="help.advanced_features">Advanced Features</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="feature-list">
+                                    <div class="feature-item" data-i18n="help.feature_advanced1">Background color replacement for transparent images</div>
+                                    <div class="feature-item" data-i18n="help.feature_advanced2">Maintain or ignore aspect ratios during resize</div>
+                                    <div class="feature-item" data-i18n="help.feature_advanced3">Allow or prevent image enlargement</div>
+                                    <div class="feature-item" data-i18n="help.feature_advanced4">Copy non-image files to output directory</div>
+                                    <div class="feature-item" data-i18n="help.feature_advanced5">Preserve folder structure in output</div>
+                                    <div class="feature-item" data-i18n="help.feature_advanced6">Include/exclude subdirectories</div>
+                                    <div class="feature-item" data-i18n="help.feature_advanced7">Automatic updates with version checking</div>
+                                    <div class="feature-item" data-i18n="help.feature_advanced8">Multi-language support (English and German)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-file-image"></i> <span data-i18n="help.supported_formats">Supported Formats</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="format-support">
+                                    <div class="support-section">
+                                        <h4 data-i18n="help.input_formats">Input Formats:</h4>
+                                        <div class="format-tags">
+                                            <span class="format-tag">JPEG</span>
+                                            <span class="format-tag">PNG</span>
+                                            <span class="format-tag">WebP</span>
+                                            <span class="format-tag">TIFF</span>
+                                            <span class="format-tag">GIF</span>
+                                            <span class="format-tag">AVIF</span>
+                                            <span class="format-tag">SVG</span>
+                                            <span class="format-tag">PDF</span>
+                                        </div>
+                                    </div>
+                                    <div class="support-section">
+                                        <h4 data-i18n="help.output_formats">Output Formats:</h4>
+                                        <div class="format-tags">
+                                            <span class="format-tag">JPEG</span>
+                                            <span class="format-tag">PNG</span>
+                                            <span class="format-tag">WebP</span>
+                                            <span class="format-tag">TIFF</span>
+                                            <span class="format-tag">AVIF</span>
+                                        </div>
+                                    </div>
+                                    <div class="support-section">
+                                        <h4 data-i18n="help.pdf_support">PDF Support:</h4>
+                                        <p data-i18n="help.pdf_note">PDF files are converted page-by-page into images for processing</p>
+                                    </div>
+                                    <div class="support-section">
+                                    </div>
+                                </div>
+
+                                <div class="format-notes">
+                                    <h4 data-i18n="help.format_notes">Format Recommendations:</h4>
+                                    <div class="feature-list">
+                                        <div class="feature-item" data-i18n="help.format_note1">WebP and AVIF provide superior compression with excellent quality</div>
+                                        <div class="feature-item" data-i18n="help.format_note2">PNG is ideal for images requiring transparency preservation</div>
+                                        <div class="feature-item" data-i18n="help.format_note3">TIFF offers lossless compression for archival purposes</div>
+                                        <div class="feature-item" data-i18n="help.format_note4">JPEG provides universal compatibility with good compression</div>
+                                        <div class="feature-item" data-i18n="help.format_note5">SVG and GIF are supported as input formats only</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-tools"></i> <span data-i18n="help.troubleshooting">Troubleshooting</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="settings-help">
+                                    <div class="setting-item">
+                                        <h5 data-i18n="help.trouble_memory">Out of Memory:</h5>
+                                        <p data-i18n="help.trouble_memory_desc">Process fewer images at once or resize large images before processing</p>
+                                    </div>
+
+                                    <div class="setting-item">
+                                        <h5 data-i18n="help.trouble_format">Unsupported Format:</h5>
+                                        <p data-i18n="help.trouble_format_desc">Ensure input files are in supported formats (JPEG, PNG, WebP, TIFF, GIF, AVIF, SVG, PDF)</p>
+                                    </div>
+
+                                    <div class="setting-item">
+                                        <h5 data-i18n="help.trouble_permission">Permission Denied:</h5>
+                                        <p data-i18n="help.trouble_permission_desc">Check file and folder permissions, run as administrator if necessary</p>
+                                    </div>
+
+                                    <div class="setting-item">
+                                        <h5 data-i18n="help.trouble_space">Insufficient Disk Space:</h5>
+                                        <p data-i18n="help.trouble_space_desc">Free up disk space in the output directory before processing</p>
+                                    </div>
+
+                                    <div class="setting-item">
+                                        <h5 data-i18n="help.performance_tips_title">Performance Tips:</h5>
+                                        <p data-i18n="help.performance_tips_desc">Process images in smaller batches for better memory management. Use WebP or AVIF formats for optimal file size reduction. Disable watermarks when not needed to improve processing speed. Choose appropriate quality levels (80-95 for photos, 60-80 for web). Consider resizing large images to reduce processing time.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-keyboard"></i> <span data-i18n="help.keyboard_shortcuts">Keyboard Shortcuts</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="shortcuts-list">
+                                    <div class="shortcut-item">
+                                        <kbd>1-3</kbd>
+                                        <span data-i18n="help.shortcut_switch_tabs">Switch between main sections</span>
+                                    </div>
+                                    <div class="shortcut-item">
+                                        <kbd>Ctrl/Cmd</kbd> + <kbd>Del</kbd>
+                                        <span data-i18n="help.shortcut_clear">Clear all files</span>
+                                    </div>
+                                    <div class="shortcut-item">
+                                        <kbd>Ctrl/Cmd</kbd> + <kbd>Enter</kbd>
+                                        <span data-i18n="help.shortcut_process">Start processing</span>
+                                    </div>
+                                    <div class="shortcut-item">
+                                        <kbd>Ctrl/Cmd</kbd> + <kbd>O</kbd>
+                                        <span data-i18n="help.shortcut_output">Open output folder</span>
+                                    </div>
+                                    <div class="shortcut-item">
+                                        <kbd>Escape</kbd>
+                                        <span data-i18n="help.shortcut_cancel">Cancel processing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-info-circle"></i> <span data-i18n="help.about">About Image Optimizer</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="about-info">
+                                    <div class="app-info">
+                                        <img src="assets/logo.svg" alt="Image Optimizer" class="about-logo">
+                                        <h4 data-i18n="app.title">Image Optimizer</h4>
+                                        <p data-i18n="help.version_info">Version 1.1.0 - Built with Electron and modern web technologies</p>
+                                        <p data-i18n="help.description">Professional batch image processing and combining tool</p>
+                                    </div>
+                                    <div class="credits">
+                                        <p data-i18n="help.built_with">Built by www.bavamont.com</p>
+                                        <p data-i18n="help.powered_by">Powered by libvips and sharp.js for lightning-fast image processing</p>
+                                        <p data-i18n="help.auto_updates">Automatic updates ensure you always have the latest features</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card help-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-sync-alt"></i> <span data-i18n="updater.title">App Updater</span></h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="update-info">
+                                    <div class="form-group">
+                                        <label><i class="fas fa-tag"></i> <span data-i18n="updater.current_version">Current Version:</span></label>
+                                        <div class="version-display" id="current-version">1.2.0</div>
+                                    </div>
+
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="auto-check-updates" checked>
+                                        <span class="checkbox-custom"></span>
+                                        <span data-i18n="updater.auto_check">Check for updates automatically</span>
+                                    </label>
+
+                                    <div class="update-actions">
+                                        <button class="btn btn-outline" id="manual-check-updates">
+                                            <i class="fas fa-sync-alt"></i>
+                                            <span data-i18n="updater.check_updates">Check for Updates</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="update-status" id="update-status"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="toast-container" class="toast-container"></div>
+
+        <div id="fullscreen-processing" class="fullscreen-overlay" style="display: none;">
+            <div class="fullscreen-processing-container">
+                <div class="processing-animation">
+                    <div class="processing-spinner">
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                    </div>
+                </div>
+                
+                <div class="processing-content">
+                    <h2 id="fullscreen-title" data-i18n="processing.fullscreen_title">Processing Images</h2>
+                    <p id="fullscreen-subtitle" data-i18n="processing.fullscreen_subtitle">Please wait while we optimize your images</p>
+                    
+                    <div class="processing-stage">
+                        <div class="stage-icon">
+                            <i id="stage-icon" class="fas fa-cogs"></i>
+                        </div>
+                        <div class="stage-text">
+                            <div id="stage-title">Preparing...</div>
+                            <div id="stage-description"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-bar-fullscreen">
+                            <div class="progress-fill-fullscreen" id="fullscreen-progress-fill"></div>
+                            <div class="progress-text-overlay">
+                                <span id="fullscreen-progress-text">0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-details">
+                            <div class="progress-stat">
+                                <span class="stat-label" data-i18n="optimizer.processed">Processed:</span>
+                                <span class="stat-value" id="fullscreen-processed">0</span>
+                            </div>
+                            <div class="progress-stat">
+                                <span class="stat-label" data-i18n="optimizer.remaining">Remaining:</span>
+                                <span class="stat-value" id="fullscreen-remaining">0</span>
+                            </div>
+                            <div class="progress-stat">
+                                <span class="stat-label" data-i18n="processing.time_elapsed">Time elapsed:</span>
+                                <span class="stat-value" id="fullscreen-time-elapsed">00:00</span>
+                            </div>
+                            <div class="progress-stat">
+                                <span class="stat-label" data-i18n="processing.time_remaining">Time remaining:</span>
+                                <span class="stat-value" id="fullscreen-time-remaining">
+                                    <span data-i18n="processing.estimated">estimated</span> 00:00
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="current-task">
+                        <div class="task-label" data-i18n="optimizer.current">Current:</div>
+                        <div class="task-filename" id="fullscreen-current-file">-</div>
+                    </div>
+                    
+                    <div class="processing-actions">
+                        <button class="btn btn-outline" id="cancel-processing">
+                            <i class="fas fa-times"></i>
+                            <span id="cancel-processing-text" data-i18n="processing.fullscreen_cancel">Cancel Processing</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="update-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-download"></i> <span data-i18n="updater.available">Update Available</span></h3>
+                </div>
+                <div class="modal-body">
+                    <div class="update-details">
+                        <div class="version-info">
+                            <div class="version-item">
+                                <span data-i18n="updater.current_version">Current Version:</span>
+                                <span id="modal-current-version">1.2.0</span>
+                            </div>
+                            <div class="version-item">
+                                <span data-i18n="updater.new_version">New Version:</span>
+                                <span id="modal-new-version">1.1.1</span>
+                            </div>
+                        </div>
+
+                        <div class="release-notes" id="release-notes">
+                            <h4 data-i18n="updater.release_notes">Release Notes</h4>
+                            <div id="release-notes-content"></div>
+                        </div>
+
+                        <div class="download-progress" id="download-progress" style="display: none;">
+                            <div class="progress-info">
+                                <span data-i18n="updater.download_progress">Download Progress:</span>
+                                <span id="download-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="download-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="skip-update">
+                        <span data-i18n="updater.skip_version">Skip This Version</span>
+                    </button>
+                    <button class="btn btn-outline" id="install-later">
+                        <span data-i18n="updater.install_later">Install Later</span>
+                    </button>
+                    <button class="btn btn-primary" id="install-update">
+                        <i class="fas fa-download"></i>
+                        <span data-i18n="updater.install_now">Install Now</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="step-config-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Configure Step</h3>
+                    <button class="close-btn" id="modal-close">×</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="modal-cancel">Cancel</button>
+                    <button class="btn btn-primary" id="modal-save">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="context-menu" class="context-menu" style="display: none;">
+        <div class="context-menu-item" id="context-ai-upscale">
+            <i class="fas fa-magic"></i>
+            <span data-i18n="context.ai_upscale">AI Upscale Image</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" id="context-show-info">
+            <i class="fas fa-file-image"></i>
+            <span data-i18n="context.show_info">Show File Info</span>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    
+    
+    <script src="renderer.js"></script>
+</body>
+</html>
