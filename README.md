@@ -1,6 +1,9 @@
-# Image Optimizer
+# Image Optimizer — Open Privacy-Preserving Image Processing for the Accessible Web
 
-A professional desktop application for batch image processing, optimization, and combination. Built with Electron and powered by libvips for lightning-fast, high-quality image processing.
+A professional open-source desktop application for batch image processing, optimization, and combination. 13 processing chain steps, AI upscaling, EXIF management, and PDF support. Built with Electron and powered by libvips for lightning-fast, high-quality image processing.
+
+Licensed under the [EUPL-1.2](LICENSE).
+
 
 ## Features
 
@@ -226,9 +229,13 @@ The batch rename step in the processing chain supports flexible pattern-based re
 
 **04/16/2019** - 0.0.1 - Initial release
 
+## License
+
+Licensed under the [European Union Public Licence V. 1.2 (EUPL-1.2)](LICENSE).
+
 ## Credits
 
-Developed by **www.bavamont.com**
+Developed by [**Bavamont**](https://www.bavamont.com) — Füssen, Bavaria, Germany
 
 Powered by:
 - **libvips** - High-performance image processing library
